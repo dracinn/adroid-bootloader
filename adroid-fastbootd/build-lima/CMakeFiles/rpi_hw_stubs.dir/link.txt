@@ -1,0 +1,2 @@
+/usr/bin/ar qc librpi_hw_stubs.a CMakeFiles/rpi_hw_stubs.dir/port/stubs/rpifwcrypto_stub.c.o CMakeFiles/rpi_hw_stubs.dir/port/stubs/rpi_verity_sign_stub.c.o CMakeFiles/rpi_hw_stubs.dir/port/stubs/block_device_id_stub.c.o
+/usr/bin/ranlib librpi_hw_stubs.a

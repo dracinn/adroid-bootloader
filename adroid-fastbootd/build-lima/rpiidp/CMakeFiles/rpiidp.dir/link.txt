@@ -1,0 +1,2 @@
+/usr/bin/ar qc librpiidp.a CMakeFiles/rpiidp.dir/src/parser.cpp.o CMakeFiles/rpiidp.dir/src/version.cpp.o CMakeFiles/rpiidp.dir/src/nav.cpp.o CMakeFiles/rpiidp.dir/src/device.cpp.o CMakeFiles/rpiidp.dir/src/crypt.cpp.o CMakeFiles/rpiidp.dir/src/utility.cpp.o
+/usr/bin/ranlib librpiidp.a

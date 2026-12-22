@@ -1,0 +1,37 @@
+# (A)droid Bootloader — build VM (Lima, native arm64 on Apple Silicon)
+os: Linux
+arch: aarch64
+
+images:
+  - location: "https://cloud-images.ubuntu.com/releases/24.04/release/ubuntu-24.04-server-cloudimg-arm64.img"
+    arch: "aarch64"
+
+cpus: 6
+memory: "8GiB"
+disk: "30GiB"
+
+mounts:
+  - location: "/Volumes/Storage/Apple Silicon Win11/Android Fastboot:d"
+    mountPoint: "/adroid"
+    writable: true
+
+containerd:
+  system: false
+  user: false
+
+ssh:
+  localPort: 0
+
+provision:
+  - mode: system
+    script: |
+      #!/bin/bash
+      set -e
+      export DEBIAN_FRONTEND=noninteractive
+      apt-get update
+      apt-get install -y --no-install-recommends \
+        build-essential cmake pkg-config git ca-certificates \
+        libfdisk-dev liburing-dev libsystemd-dev zlib1g-dev libssl-dev \
+        libjsoncpp-dev libcryptsetup-dev \
+        android-libbase-dev android-libcutils-dev android-liblog-dev \
+        android-libsparse-dev

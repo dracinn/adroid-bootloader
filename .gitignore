@@ -1,0 +1,5 @@
+# upstream/vendor source checkouts (see PORTING.md for provenance)
+sources/
+# editor
+.vscode/
+.DS_Store

@@ -1,0 +1,62 @@
+#!/usr/bin/make -f
+
+# Preserve cmake-based build system
+export DH_VERBOSE = 1
+
+# Third-party deps come from two places:
+#  - Debian packages declared in Build-Depends (jsoncpp via libjsoncpp-dev).
+#  - Git submodules under third_party/, packaged into the source tarball
+#    by gbp (gbp.conf: submodules=True): rpi-verity-verifier (signer
+#    library), Catch2 (tests, off in deb builds).
+# The build is hermetic — no network needed at configure or compile
+# time. FETCHCONTENT_FULLY_DISCONNECTED=ON is a guardrail: if anything
+# new ever tries FetchContent it'll fail loudly inside sbuild rather
+# than silently reach for the internet.
+
+# Generate changelog before any build steps
+.PHONY: generate-changelog
+generate-changelog:
+	@debian/gen-version.sh
+
+%:
+	$(MAKE) -f debian/rules generate-changelog
+	dh $@ --buildsystem=cmake
+
+override_dh_auto_configure:
+	# Check if building without cryptsetup (for Apache 2.0 license)
+	if echo "$$DEB_BUILD_OPTIONS" | grep -q "nocryptsetup"; then \
+		echo "Building WITHOUT libcryptsetup (Apache 2.0 license)"; \
+		dh_auto_configure -- \
+			-DCMAKE_BUILD_TYPE=Release \
+			-DBUILD_TESTING=OFF \
+			-DFETCHCONTENT_FULLY_DISCONNECTED=ON \
+			-DSKIP_CRYPTSETUP=ON; \
+	else \
+		echo "Building WITH libcryptsetup (GPLv2+/GPLv3 license)"; \
+		dh_auto_configure -- \
+			-DCMAKE_BUILD_TYPE=Release \
+			-DBUILD_TESTING=OFF \
+			-DFETCHCONTENT_FULLY_DISCONNECTED=ON; \
+	fi
+
+override_dh_auto_install:
+	dh_auto_install
+	# CMake install target handles all installation
+
+override_dh_install:
+	dh_install
+
+override_dh_installsystemd:
+	# Install systemd service files with proper dependencies
+	dh_installsystemd --name=fastbootd --no-start --no-enable
+	dh_installsystemd --name=configfs-init --no-start --no-enable
+	dh_installsystemd --name=fastboot-udc-attach --no-start --no-enable
+
+# Don't strip debug symbols by default (useful for debugging)
+override_dh_strip:
+	dh_strip --dbgsym-migration='rpi-fastbootd-dbg (<< 14.0.0~)'
+
+# Generate shlibs dependencies automatically
+override_dh_shlibdeps:
+	dh_shlibdeps -l/usr/lib/aarch64-linux-gnu/android --dpkg-shlibdeps-params=--ignore-missing-info
+

@@ -1,0 +1,2 @@
+/usr/bin/ar qc librpiparted.a CMakeFiles/rpiparted.dir/src/rpiparted.cpp.o
+/usr/bin/ranlib librpiparted.a

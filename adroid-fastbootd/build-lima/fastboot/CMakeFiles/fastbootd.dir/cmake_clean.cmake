@@ -1,0 +1,43 @@
+file(REMOVE_RECURSE
+  "CMakeFiles/fastbootd.dir/device/commands.cpp.o"
+  "CMakeFiles/fastbootd.dir/device/commands.cpp.o.d"
+  "CMakeFiles/fastbootd.dir/device/crypto_native.cpp.o"
+  "CMakeFiles/fastbootd.dir/device/crypto_native.cpp.o.d"
+  "CMakeFiles/fastbootd.dir/device/eeprom.cpp.o"
+  "CMakeFiles/fastbootd.dir/device/eeprom.cpp.o.d"
+  "CMakeFiles/fastbootd.dir/device/fastboot_device.cpp.o"
+  "CMakeFiles/fastbootd.dir/device/fastboot_device.cpp.o.d"
+  "CMakeFiles/fastbootd.dir/device/file_write.cpp.o"
+  "CMakeFiles/fastbootd.dir/device/file_write.cpp.o.d"
+  "CMakeFiles/fastbootd.dir/device/flash_pipeline.cpp.o"
+  "CMakeFiles/fastbootd.dir/device/flash_pipeline.cpp.o.d"
+  "CMakeFiles/fastbootd.dir/device/flashing.cpp.o"
+  "CMakeFiles/fastbootd.dir/device/flashing.cpp.o.d"
+  "CMakeFiles/fastbootd.dir/device/main.cpp.o"
+  "CMakeFiles/fastbootd.dir/device/main.cpp.o.d"
+  "CMakeFiles/fastbootd.dir/device/otp.cpp.o"
+  "CMakeFiles/fastbootd.dir/device/otp.cpp.o.d"
+  "CMakeFiles/fastbootd.dir/device/partition_lock_manager.cpp.o"
+  "CMakeFiles/fastbootd.dir/device/partition_lock_manager.cpp.o.d"
+  "CMakeFiles/fastbootd.dir/device/tcp_client.cpp.o"
+  "CMakeFiles/fastbootd.dir/device/tcp_client.cpp.o.d"
+  "CMakeFiles/fastbootd.dir/device/usb.cpp.o"
+  "CMakeFiles/fastbootd.dir/device/usb.cpp.o.d"
+  "CMakeFiles/fastbootd.dir/device/usb_client.cpp.o"
+  "CMakeFiles/fastbootd.dir/device/usb_client.cpp.o.d"
+  "CMakeFiles/fastbootd.dir/device/usb_iouring.cpp.o"
+  "CMakeFiles/fastbootd.dir/device/usb_iouring.cpp.o.d"
+  "CMakeFiles/fastbootd.dir/device/utility.cpp.o"
+  "CMakeFiles/fastbootd.dir/device/utility.cpp.o.d"
+  "CMakeFiles/fastbootd.dir/device/variables.cpp.o"
+  "CMakeFiles/fastbootd.dir/device/variables.cpp.o.d"
+  "CMakeFiles/fastbootd.dir/socket.cpp.o"
+  "CMakeFiles/fastbootd.dir/socket.cpp.o.d"
+  "fastbootd"
+  "fastbootd.pdb"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang CXX)
+  include(CMakeFiles/fastbootd.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()

@@ -1,0 +1,2 @@
+/usr/bin/ar qc liblibsparse.a CMakeFiles/libsparse.dir/backed_block.cpp.o CMakeFiles/libsparse.dir/output_file.cpp.o CMakeFiles/libsparse.dir/sparse.cpp.o CMakeFiles/libsparse.dir/sparse_crc32.cpp.o CMakeFiles/libsparse.dir/sparse_err.cpp.o CMakeFiles/libsparse.dir/sparse_read.cpp.o
+/usr/bin/ranlib liblibsparse.a

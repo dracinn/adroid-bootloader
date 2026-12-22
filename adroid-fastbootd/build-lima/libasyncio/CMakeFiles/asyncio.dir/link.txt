@@ -1,0 +1,2 @@
+/usr/bin/ar qc libasyncio.a CMakeFiles/asyncio.dir/AsyncIO.cpp.o
+/usr/bin/ranlib libasyncio.a
