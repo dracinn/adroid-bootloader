@@ -22,6 +22,7 @@ aura stage1 (m1n1-based, chainload)
 | `uboot.pin` | pinned upstream `aurora-silicon/u-boot` base commit |
 | `adroid-fastbootd/` | AOSP fastbootd fork (rpi-fastbootd lineage): protocol testbed + feature reference — the spec the u-boot ports are written against |
 | `adroid-lima.yaml` | Lima (arm64 Ubuntu) build VM definition |
+| `secureboot/` | `stage1-secure.macho` build (aura secure flavour + our keyblock); see its README |
 | `PORTING.md` | architecture, components, what must live in u-boot |
 | `APPLE-HW-NOTES.md` | t8103 register/protocol notes (ANS, RTKit, PMGR, DWC3+DART, SMC, AIC) |
 | `WINDOWS-ON-M1.md` | coexistence contract with paulsmir/windows-on-m1 (install paths, GPT safety, boot.bin) |

@@ -3,3 +3,4 @@ sources/
 # editor
 .vscode/
 .DS_Store
+secureboot/out/
