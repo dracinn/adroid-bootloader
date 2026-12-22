@@ -18,8 +18,8 @@ aura stage1 (m1n1-based, chainload)
 | Path | What |
 |---|---|
 | `adroid-uboot/` | fastboot config fragment + dwc3-apple porting notes |
-| `patches/aurora-u-boot/` | delta against upstream `aurora-silicon/u-boot` at `uboot.pin` |
-| `uboot.pin` | pinned upstream u-boot base commit |
+| `patches/aurora-u-boot/` | reviewable delta; canonical tree is `dracinn/u-boot` branch `adroid/dwc3-apple` |
+| `uboot.pin` | pinned upstream `aurora-silicon/u-boot` base commit |
 | `adroid-fastbootd/` | AOSP fastbootd fork (rpi-fastbootd lineage): protocol testbed + feature reference — the spec the u-boot ports are written against |
 | `adroid-lima.yaml` | Lima (arm64 Ubuntu) build VM definition |
 | `PORTING.md` | architecture, components, what must live in u-boot |
